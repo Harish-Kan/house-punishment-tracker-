@@ -1,0 +1,124 @@
+@import 'tailwindcss';
+
+/*
+  App-wide "sun-faded sheriff's office" theme.
+  Instead of restyling every component, the Tailwind colours the app uses are remapped:
+    slate  → parchment-to-ink browns   (backgrounds, borders, text)
+    white  → cream paper               (cards, inputs)
+    indigo → saddle brown              (primary buttons, active tabs)
+    rose   → brick red                 (danger, "to do")
+    emerald→ sage green                ("done")
+    purple → old gold                  (owner badge)
+*/
+@theme {
+  --font-sans: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --font-slab: 'Alfa Slab One', Georgia, serif;
+
+  --color-white: #fbf3df;
+
+  --color-slate-50: #f7eed9;
+  --color-slate-100: #efe1c0;
+  --color-slate-200: #e0cba0;
+  --color-slate-300: #c9ad7e;
+  --color-slate-400: #a3875e;
+  --color-slate-500: #85684a;
+  --color-slate-600: #6b5238;
+  --color-slate-700: #58402b;
+  --color-slate-800: #45311f;
+  --color-slate-900: #33230f;
+  --color-slate-950: #22170a;
+
+  --color-indigo-50: #f6ece0;
+  --color-indigo-100: #ecd8bf;
+  --color-indigo-200: #dcbb92;
+  --color-indigo-300: #c79a66;
+  --color-indigo-400: #a8774a;
+  --color-indigo-500: #8c5d36;
+  --color-indigo-600: #4a2f1f;
+  --color-indigo-700: #3b2417;
+  --color-indigo-800: #2f1c11;
+  --color-indigo-900: #24150c;
+
+  --color-rose-50: #f8e6dd;
+  --color-rose-100: #f1d3c6;
+  --color-rose-200: #e4ab96;
+  --color-rose-300: #d3826a;
+  --color-rose-400: #bd5a40;
+  --color-rose-500: #a3412a;
+  --color-rose-600: #8c3320;
+  --color-rose-700: #72291a;
+  --color-rose-800: #5a2116;
+
+  --color-emerald-50: #ebefdc;
+  --color-emerald-100: #dbe3c2;
+  --color-emerald-500: #66803f;
+  --color-emerald-600: #556d33;
+  --color-emerald-700: #435729;
+
+  --color-amber-50: #f7ead0;
+  --color-amber-100: #f0dcae;
+  --color-amber-800: #7a4f12;
+
+  --color-purple-100: #efdcae;
+  --color-purple-700: #6e4a10;
+}
+
+html {
+  font-size: 17px; /* Garamond runs small; nudge everything up a touch */
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--color-slate-900);
+  background:
+    radial-gradient(ellipse at 22% 8%, rgba(250, 238, 208, 0.95) 0%, transparent 50%),
+    radial-gradient(ellipse at 88% 40%, rgba(242, 226, 190, 0.6) 0%, transparent 45%),
+    radial-gradient(ellipse at 8% 90%, rgba(196, 160, 104, 0.4) 0%, transparent 50%),
+    linear-gradient(180deg, #ead6aa 0%, #dcc292 55%, #d2b682 100%) fixed;
+  background-attachment: fixed;
+}
+
+/* the page's centre fold */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0 auto 0 50%;
+  width: 1px;
+  background: rgba(110, 80, 40, 0.18);
+  box-shadow: 1px 0 0 rgba(255, 245, 220, 0.35);
+  pointer-events: none;
+  z-index: 0;
+}
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* Slab, small-caps headings everywhere (Alfa Slab only has one weight, so never fake-bold it). */
+h1,
+h2,
+h3,
+.font-slab {
+  font-family: var(--font-slab);
+  font-variant: small-caps;
+  font-weight: 400 !important;
+  letter-spacing: 0.02em;
+  color: var(--color-slate-900);
+}
+
+/* Buttons and tabs: engraved small caps like the reference. */
+button,
+.btn-caps {
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+}
+
+input[type='range'] {
+  accent-color: #4a2f1f;
+}
+
+::selection {
+  background: #c79a66;
+  color: #22170a;
+}
